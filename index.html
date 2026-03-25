@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Netherlands Trip 🇳🇱 — Marin & Sara</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+.db{transition:all .15s;cursor:pointer;border:none;outline:none;font-family:'DM Sans',sans-serif}
+.db:hover{transform:translateY(-1px)}
+input:focus{border-color:#ffffff30!important}
+a{text-decoration:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script>
+const e=React.createElement,{useState:us,useEffect:ue}=React;
+
+const INIT_DAYS=[{date:"Mar 31",dow:"Tue",label:"Zagreb → Brussels",color:"#E8553D",icon:"✈️",mapsUrl:"https://www.google.com/maps/dir/Grand+Place,+Brussels,+Belgium/Brussels-Midi+Station,+Brussels,+Belgium",locations:[{name:"Grand Place",icon:"🏛️",note:"Stunning lit up at night"},{name:"Brussels-Midi Station",icon:"🚂",note:"Train to Haarlem tomorrow"}],events:[{time:"17:15",title:"Flight Zagreb → Brussels Charleroi",type:"transport",detail:"FR 2123. Departs 17:15, arrives 19:15. Seats 27A & 27B. Ref: LUI56M.",icon:"✈️"},{time:"Evening",title:"Brussels Evening Stroll",type:"explore",detail:"Grand Place (stunning at night), Belgian fries at Fritland, waffle at Maison Dandoy, Manneken Pis.",icon:"🌃"}],tips:["Brussels Charleroi is ~1h from center — shuttle bus to Bruxelles-Midi (~€17/pp)","Delirium Café near Grand Place — 2000+ beers","Try a mitraillette — classic cheap Belgian sandwich"],restaurants:[{name:"Fritland",vibe:"Best fries in Brussels",price:"€3–6"},{name:"Pita Street",vibe:"Cheap wraps near Midi",price:"€5–8"},{name:"Le Cirio",vibe:"Beautiful old café",price:"€5–12"}]},{date:"Apr 1",dow:"Wed",label:"Brussels → Haarlem",color:"#D4A843",icon:"🚂",mapsUrl:"https://www.google.com/maps/dir/Brussels-Midi+Station,+Brussels/Ambassador+City+Centre+Hotel,+Haarlem/Grote+Markt,+Haarlem/Willie+Wortel+Sativa,+Kruisweg+46,+Haarlem",locations:[{name:"Ambassador Hotel",icon:"🏨",note:"Oude Groenmarkt 20, check-in 15:00"},{name:"Grote Markt & Sint-Bavokerk",icon:"⛪",note:"Main square, stunning church"},{name:"Willie Wortel Sativa",icon:"🌿",note:"Coffeeshop right by station"},{name:"Spaarne River",icon:"🌊",note:"Beautiful evening walk"}],events:[{time:"10:50",title:"Train Brussels-Midi → Haarlem",type:"transport",detail:"EuroCity via Antwerpen & Rotterdam. Arrives 14:06. Ref: FRNQTFX. €22/pp.",icon:"🚂"},{time:"15:00",title:"Check in & Explore Haarlem",type:"explore",detail:"Ambassador City Centre Hotel. Walk Grote Markt, Sint-Bavokerk, Spaarne river.",icon:"🏨"},{time:"Afternoon",title:"Coffeeshop Visit",type:"coffeeshop",detail:"Willie Wortel's Sativa (by station), Birdy (pool table, chill), De Kruidenier (takeaway).",icon:"🌿"},{time:"Evening",title:"Dinner in Haarlem",type:"food",detail:"Try one of the restaurants near Grote Markt.",icon:"🍽️"}],tips:["Print EuroCity tickets on blank white A4!","Must be on train 9231 at 11:45 for Antwerpen–Rotterdam","Haarlem is compact — everything walkable","Hotel: no parking, free WiFi, bank transfer required"],restaurants:[{name:"The Wolfhound",vibe:"Best burgers, cozy basement",price:"€12–18"},{name:"Jacobus Pieck",vibe:"Dutch bistro, great value",price:"€12–20"},{name:"Nolita Pizzabar",vibe:"Brooklyn-style pizza",price:"€10–16"},{name:"Toko Nina",vibe:"Indonesian street food",price:"€8–14"}]},{date:"Apr 2",dow:"Thu",label:"Keukenhof Day",color:"#4CAF50",icon:"🌷",mapsUrl:"https://www.google.com/maps/dir/Haarlem+Central+Station/Keukenhof,+Lisse,+Netherlands",locations:[{name:"Bus 850 (Jansweg)",icon:"🚌",note:"Walk from Haarlem Central Station"},{name:"Keukenhof Gardens",icon:"🌷",note:"7 million flowers! Card only, no cash"}],events:[{time:"11:00",title:"Bus 850 → Keukenhof",type:"transport",detail:"Board at Jansweg, Haarlem. Combo ticket = bus + park. €33.50/pp × 2.",icon:"🚌"},{time:"~11:40",title:"Keukenhof Gardens",type:"activity",detail:"World's most beautiful spring park. Open 08:00–19:00. Card payment only!",icon:"🌷"},{time:"17:00+",title:"Return to Haarlem",type:"transport",detail:"⚠️ Last bus to Haarlem: 19:30. Don't miss it!",icon:"🚌"},{time:"Evening",title:"Dinner & Canal Walk",type:"food",detail:"Unwind in Haarlem. Spaarne canal at golden hour.",icon:"🌅"}],tips:["Wear comfortable shoes — you'll walk 10+ km","Bring power bank for photos","⚠️ LAST BUS TO HAARLEM: 19:30!","CARD ONLY everywhere at Keukenhof"],restaurants:[{name:"Café De Zwaan",vibe:"Dutch brown bar, good beers",price:"€10–16"},{name:"Roast Bar",vibe:"Perfect roast chicken, terrace",price:"€12–18"},{name:"By Lima",vibe:"Brunch/lunch favorite",price:"€10–16"}]},{date:"Apr 3",dow:"Fri",label:"Amsterdam Day",color:"#2196F3",icon:"🎨",mapsUrl:"https://www.google.com/maps/dir/Haarlem+Central+Station/Micropia,+Amsterdam/Noordermarkt+44,+Amsterdam/Jordaan,+Amsterdam/Vondelpark,+Amsterdam",locations:[{name:"Micropia Museum",icon:"🔬",note:"€17.50/pp, opens 10AM, ~90 min"},{name:"Van Gogh & Rembrandt",icon:"🎨",note:"Noordermarkt 44, arrive 11:50!"},{name:"Jordaan / 9 Streets",icon:"🚶",note:"Best neighborhood to wander"},{name:"Vondelpark",icon:"🌳",note:"Relax, chill, people-watch"},{name:"Brouwerij 't IJ",icon:"🍺",note:"Craft beer brewery in a windmill"}],events:[{time:"09:00",title:"Train Haarlem → Amsterdam",type:"transport",detail:"NS Intercity, ~15 min direct. Every 10 min.",icon:"🚂"},{time:"10:00",title:"Micropia Museum",type:"activity",detail:"Plantage Kerklaan 38-40. World's only microbe museum! Book online.",icon:"🔬"},{time:"11:45",title:"Van Gogh & Rembrandt",type:"activity",detail:"Noordermarkt 44. Arrive 10 min early! 2× adult, €17 each. Ref: VGRA-R11957042.",icon:"🎨"},{time:"14:00",title:"Explore Jordaan & 9 Streets",type:"explore",detail:"Gorgeous canals, vintage shops, cheese shops, cafés. Or chill in Vondelpark.",icon:"🚶"},{time:"Afternoon",title:"Coffeeshop",type:"coffeeshop",detail:"Dampkring (famous), Greenhouse (award-winning), or Paradox in Jordaan.",icon:"🌿"},{time:"Evening",title:"Dinner & Return",type:"food",detail:"Eat in Amsterdam. Last trains to Haarlem ~23:47.",icon:"🍽️"}],tips:["Jordaan = most beautiful area — canals, flowers, shops","9 Streets (De Negen Straatjes) = best shopping","Vondelpark is perfect for an afternoon chill","Tap contactless bank card at NS train gates"],restaurants:[{name:"FEBO",vibe:"Dutch fast food from a wall!",price:"€3–7"},{name:"De Foodhallen",vibe:"Indoor food market, 20+ vendors",price:"€8–15"},{name:"Winkel 43",vibe:"BEST apple pie in Amsterdam",price:"€4–8"},{name:"Brouwerij 't IJ",vibe:"Craft beer in a windmill!",price:"€5–12"}]},{date:"Apr 4",dow:"Sat",label:"Haarlem → Eindhoven",color:"#9C27B0",icon:"🚂",mapsUrl:"https://www.google.com/maps/dir/Haarlem+Central+Station/The+Social+Hub+Eindhoven/Strijp-S,+Eindhoven/Stratumseind,+Eindhoven",locations:[{name:"The Social Hub",icon:"🏨",note:"Stationsweg 1, check-in 15:00, cash-free"},{name:"Strijp-S District",icon:"🎨",note:"Creative hub, street art, cafés"},{name:"Stratumseind",icon:"🍺",note:"Longest pub street in NL — 50+ bars!"}],events:[{time:"Morning",title:"Last Morning in Haarlem",type:"explore",detail:"Checkout by 11:00. Visit Molen De Adriaan (windmill) or grab a coffee.",icon:"☕"},{time:"~12:00",title:"Train Haarlem → Eindhoven",type:"transport",detail:"NS Intercity ~1h40–2h. ~€19–25/pp. Buy via NS app.",icon:"🚂"},{time:"15:00",title:"Check in Eindhoven",type:"activity",detail:"The Social Hub. Cash-free! Show credit card at check-in.",icon:"🏨"},{time:"Afternoon",title:"Strijp-S District",type:"explore",detail:"Former Philips factory → creative hub. Street art, design studios, Ketelhuis.",icon:"🎨"},{time:"Evening",title:"Stratumseind",type:"explore",detail:"Longest bar street in NL! Great for a night out.",icon:"🍺"}],tips:["Book train via NS app for best price","Strijp-S is ~2km — nice walk or bike","Hotel restaurant closes at 19:00!","Rent bikes — Eindhoven is a cycling city"],restaurants:[{name:"Takumi Ramen",vibe:"Authentic Sapporo ramen",price:"€12–16"},{name:"Falafel Masters",vibe:"Best falafel, all veggie",price:"€6–10"},{name:"ILIO's",vibe:"Greek, generous portions",price:"€14–22"},{name:"Soul Kitchen",vibe:"Casual, great value",price:"€10–18"}]},{date:"Apr 5",dow:"Sun",label:"Eindhoven Explore",color:"#FF5722",icon:"🏛️",mapsUrl:"https://www.google.com/maps/dir/The+Social+Hub+Eindhoven/Philips+Museum,+Eindhoven/Van+Abbemuseum,+Eindhoven/Genneper+Parken,+Eindhoven",locations:[{name:"Philips Museum",icon:"🏛️",note:"Original factory, ~€11/pp"},{name:"Van Abbemuseum",icon:"🖼️",note:"Picasso, Mondrian, Kandinsky"},{name:"PSV Stadium",icon:"⚽",note:"Stadium tour for football fans!"},{name:"Genneper Parken",icon:"🏕️",note:"Open-air prehistoric village"}],events:[{time:"Morning",title:"Philips Museum",type:"activity",detail:"Emmasingel 31. Lightbulb company → global giant. ~1.5h, ~€11/pp.",icon:"🏛️"},{time:"Late AM",title:"Van Abbemuseum",type:"activity",detail:"Modern & contemporary art. Dommel river. ~€16/pp.",icon:"🖼️"},{time:"Afternoon",title:"Genneper Parken",type:"explore",detail:"Open-air museum: Stone Age → Middle Ages. Fire-making, pottery.",icon:"🏕️"},{time:"Evening",title:"Last Night Dinner",type:"food",detail:"Treat yourselves — last evening of the trip!",icon:"🥂"}],tips:["PSV Museum + stadium tour — great for football fans!","DAF Museum if you like cars/trucks","Sunday: some shops closed, restaurants usually open","Pack tonight for early flight!"],restaurants:[{name:"Gezana Eritrean",vibe:"Eat with hands, incredible flavors",price:"€12–18"},{name:"Lucifer",vibe:"Trendy, great cocktails",price:"€12–20"},{name:"De Bengel",vibe:"Cozy pub, local beers",price:"€10–16"},{name:"Le Cozy",vibe:"French bistro, intimate",price:"€14–22"}]},{date:"Apr 6",dow:"Mon",label:"→ Zagreb ✈️",color:"#607D8B",icon:"✈️",mapsUrl:"https://www.google.com/maps/dir/The+Social+Hub+Eindhoven/Eindhoven+Airport",locations:[{name:"Eindhoven Airport",icon:"✈️",note:"Bus 400/401, ~25 min from station"}],events:[{time:"~06:00",title:"Wake up & Check out",type:"transport",detail:"Head to station for airport bus.",icon:"⏰"},{time:"~07:00",title:"Bus 400/401 to Airport",type:"transport",detail:"From Eindhoven Centraal. ~25 min.",icon:"🚌"},{time:"08:45",title:"Flight EIN → Zagreb",type:"transport",detail:"FR 5869. Arrives 10:35. Seats 24E & 24F. Ref: H8JWRB.",icon:"✈️"}],tips:["Eindhoven Airport is small — 1.5h is plenty","Bus 400/401 from Centraal Station","Have boarding passes ready on phone"],restaurants:[]}];
+
+const INIT_BUDGET=[{title:"Flights",items:[{item:"ZAG → Brussels Charleroi (2× adult + priority)",cost:91.98,note:"Ref: LUI56M"},{item:"Eindhoven → Zagreb (2× adult + priority)",cost:213.98,note:"Ref: H8JWRB"}]},{title:"Accommodation",items:[{item:"Ambassador Hotel, Haarlem (3 nights)",cost:474.36,note:""},{item:"The Social Hub, Eindhoven (2 nights)",cost:365.40,note:""}]},{title:"Transport",items:[{item:"Charleroi Airport → Brussels (shuttle 2×)",cost:34,note:"est."},{item:"Train BRU→Haarlem (2× youth)",cost:50.35,note:""},{item:"NS Haarlem↔Amsterdam (2× return)",cost:24,note:"est."},{item:"Train Haarlem→Eindhoven (2×)",cost:45,note:"est."},{item:"Bus EIN→Airport (2×)",cost:8,note:"est."}]},{title:"Activities",items:[{item:"Keukenhof + Bus (2×)",cost:67,note:""},{item:"Van Gogh & Rembrandt (2×)",cost:34,note:""},{item:"Micropia (2×)",cost:35,note:""},{item:"Philips Museum (2× est.)",cost:22,note:""}]},{title:"Food & Drinks",items:[{item:"Day 1 — Brussels (evening)",cost:30,note:"est."},{item:"Day 2 — Haarlem (dinner)",cost:40,note:"est."},{item:"Day 3 — Keukenhof + Haarlem dinner",cost:50,note:"est."},{item:"Day 4 — Amsterdam (lunch + dinner)",cost:55,note:"est."},{item:"Day 5 — Eindhoven (dinner + drinks)",cost:50,note:"est."},{item:"Day 6 — Eindhoven (last night treat)",cost:60,note:"est."},{item:"Coffeeshops (total est.)",cost:30,note:"est."},{item:"Snacks, coffee, misc",cost:40,note:"est."}]}];
+
+const INIT_PACK={marin:["Passport / ID card","Printed EuroCity tickets (A4!)","Phone + charger + power bank","Wallet / bank card","Comfy walking shoes","Light rain jacket","Camera","4× t-shirts","2× pants/jeans","Underwear & socks (6 days)","Hoodie / sweater","Toiletries","Sunglasses","NS app installed","Student ID"],sara:["Passport / ID card","Phone + charger + power bank","Wallet / bank card","Comfy walking shoes","Light rain jacket","4× tops","2× pants/jeans","1× dress (nice dinner)","Underwear & socks (6 days)","Hoodie / sweater","Toiletries + makeup","Sunglasses","Hair stuff","Umbrella (small)"]};
+
+const TC={transport:"#64B5F6",activity:"#FFD54F",explore:"#81C784",food:"#FF8A65",coffeeshop:"#CE93D8"};
+const LS_KEY="nl_trip_v1";
+
+function save(state){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{const d=localStorage.getItem(LS_KEY);return d?JSON.parse(d):null}catch(e){return null}}
+
+function App(){
+  const saved=load();
+  const[ad,sAd]=us(0);
+  const[tab,sTab]=us("schedule");
+  const[days,sDays]=us(saved?.days||JSON.parse(JSON.stringify(INIT_DAYS)));
+  const[budget,sBudget]=us(saved?.budget||JSON.parse(JSON.stringify(INIT_BUDGET)));
+  const[pm,sPm]=us(saved?.pm||[...INIT_PACK.marin]);
+  const[ps,sPs]=us(saved?.ps||[...INIT_PACK.sara]);
+  const[cm,sCm]=us(saved?.cm||{});
+  const[cs,sCs]=us(saved?.cs||{});
+  const[saf,sSaf]=us(false);
+  const[nf,sNf]=us({name:"",vibe:"",price:""});
+  const[sab,sSab]=us(null);
+  const[nb,sNb]=us({item:"",cost:""});
+  const[npm,sNpm]=us("");
+  const[nps,sNps]=us("");
+
+  ue(()=>{save({days,budget,pm,ps,cm,cs})},[days,budget,pm,ps,cm,cs]);
+
+  const pick=i=>{sAd(i);sTab("schedule");sSaf(false);sSab(null)};
+  const day=days[ad];
+  const gt=budget.reduce((s,sec)=>s+sec.items.reduce((a,i)=>a+(i.cost||0),0),0);
+  const remR=(di,ri)=>{const d=JSON.parse(JSON.stringify(days));d[di].restaurants.splice(ri,1);sDays(d)};
+  const addR=()=>{if(!nf.name.trim())return;const d=JSON.parse(JSON.stringify(days));d[ad].restaurants.push({...nf});sDays(d);sNf({name:"",vibe:"",price:""});sSaf(false)};
+  const remB=(si,ii)=>{const b=JSON.parse(JSON.stringify(budget));b[si].items.splice(ii,1);sBudget(b)};
+  const addB=si=>{if(!nb.item.trim())return;const b=JSON.parse(JSON.stringify(budget));b[si].items.push({item:nb.item,cost:parseFloat(nb.cost)||0,note:""});sBudget(b);sNb({item:"",cost:""});sSab(null)};
+  const cfd=i=>i===0?"Brussels, Belgium":i<=2?"Haarlem, Netherlands":i===3?"Amsterdam, Netherlands":"Eindhoven, Netherlands";
+  const ms=(n,c)=>"https://www.google.com/maps/search/"+encodeURIComponent(n+", "+c);
+  const IS={background:"#ffffff08",border:"1px solid #ffffff15",borderRadius:"6px",padding:"6px 8px",color:"#ddd",fontSize:"12px",fontFamily:"'DM Sans'",outline:"none",width:"100%"};
+
+  const pin=e("svg",{width:12,height:12,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2.5,strokeLinecap:"round",strokeLinejoin:"round"},e("path",{d:"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"}),e("circle",{cx:12,cy:10,r:3}));
+  const xBtn=(fn)=>e("button",{onClick:fn,className:"db",style:{background:"none",color:"#555",fontSize:14,padding:"2px 6px",borderRadius:4,lineHeight:1},onMouseEnter:ev=>ev.currentTarget.style.color="#E8553D",onMouseLeave:ev=>ev.currentTarget.style.color="#555"},"✕");
+
+  const evCard=ev=>{const c=TC[ev.type]||"#81C784";return e("div",{style:{background:"#ffffff04",borderLeft:"3px solid "+c,borderRadius:8,padding:"10px 12px",marginBottom:6}},e("div",{style:{display:"flex",alignItems:"center",gap:7,marginBottom:3,flexWrap:"wrap"}},e("span",{style:{fontSize:15}},ev.icon),e("span",{style:{fontSize:10,fontWeight:700,color:c,background:c+"15",padding:"1px 6px",borderRadius:3}},ev.time),e("span",{style:{fontSize:13,fontWeight:700,color:"#eee"}},ev.title)),e("div",{style:{fontSize:12,color:"#888",lineHeight:1.5,paddingLeft:22}},ev.detail))};
+
+  return e("div",{style:{minHeight:"100vh",background:"#08080f",color:"#fff",fontFamily:"'DM Sans',sans-serif"}},
+    // Header
+    e("div",{style:{padding:"18px 14px 8px",textAlign:"center",position:"relative"}},
+      e("div",{style:{position:"absolute",top:0,left:0,right:0,height:50,background:"radial-gradient(ellipse at 50% 0%,"+day.color+"12 0%,transparent 70%)",pointerEvents:"none"}}),
+      e("div",{style:{fontSize:10,letterSpacing:3,textTransform:"uppercase",color:day.color,fontWeight:700}},"Mar 31 – Apr 6, 2026"),
+      e("h1",{style:{fontFamily:"'Playfair Display',serif",fontSize:26,fontWeight:800,background:"linear-gradient(135deg,#fff,"+day.color+")",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}},"Netherlands Trip 🇳🇱"),
+      e("div",{style:{fontSize:11,color:"#444",marginTop:1}},"Marin & Sara · Brussels · Haarlem · Amsterdam · Eindhoven")),
+
+    // Day selector
+    e("div",{style:{display:"flex",gap:4,padding:"0 10px 8px",overflowX:"auto",WebkitOverflowScrolling:"touch"}},
+      days.map((d,i)=>e("button",{key:i,className:"db",onClick:()=>pick(i),style:{flexShrink:0,padding:"6px 8px",borderRadius:10,minWidth:64,background:ad===i?d.color+"15":"#ffffff04",border:ad===i?"2px solid "+d.color:"2px solid #ffffff08",textAlign:"center",fontFamily:"'DM Sans'"}},e("div",{style:{fontSize:16}},d.icon),e("div",{style:{fontSize:10,fontWeight:700,color:ad===i?d.color:"#555"}},d.date),e("div",{style:{fontSize:8,color:"#444"}},d.dow)))),
+
+    // Day header
+    e("div",{style:{padding:"0 10px",marginBottom:10}},
+      e("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}},
+        e("div",{style:{display:"flex",alignItems:"center",gap:8}},e("div",{style:{width:4,height:28,borderRadius:2,background:day.color}}),e("div",null,e("div",{style:{fontSize:16,fontWeight:700,color:"#fff",fontFamily:"'Playfair Display',serif"}},day.label),e("div",{style:{fontSize:11,color:"#666"}},day.date+" · "+day.dow))),
+        e("a",{href:day.mapsUrl,target:"_blank",rel:"noopener noreferrer",className:"db",style:{display:"inline-flex",alignItems:"center",gap:5,padding:"7px 12px",borderRadius:8,background:day.color+"18",border:"1px solid "+day.color+"40",color:day.color,fontSize:11,fontWeight:700}},pin," Open in Maps")),
+      e("div",{style:{display:"flex",gap:4,flexWrap:"wrap"}},day.locations.map((l,i)=>e("div",{key:i,style:{display:"flex",alignItems:"flex-start",gap:5,padding:"5px 8px",background:"#ffffff05",borderRadius:6,borderLeft:"2px solid "+day.color+"30",fontSize:11}},e("span",{style:{fontSize:13,flexShrink:0}},l.icon),e("div",null,e("span",{style:{fontWeight:600,color:"#ddd"}},l.name),e("span",{style:{color:"#666"}}," · "+l.note)))))),
+
+    // Tabs
+    e("div",{style:{display:"flex",padding:"0 10px",borderBottom:"1px solid #ffffff08",marginBottom:10}},
+      [{id:"schedule",l:"📅 Schedule"},{id:"food",l:"🍴 Food"},{id:"budget",l:"💰 Budget"},{id:"pack",l:"🎒 Pack"}].map(t=>e("button",{key:t.id,className:"db",onClick:()=>{sTab(t.id);sSaf(false);sSab(null)},style:{padding:"7px 11px",fontSize:11,fontWeight:600,background:"transparent",color:tab===t.id?"#fff":"#555",borderBottom:tab===t.id?"2px solid "+day.color:"2px solid transparent"}},t.l))),
+
+    // Content
+    e("div",{style:{padding:"0 10px 20px",minHeight:250}},
+
+      // SCHEDULE
+      tab==="schedule"&&e(React.Fragment,null,
+        day.events.map((ev,i)=>e(React.Fragment,{key:ad+"-"+i},evCard(ev))),
+        day.tips.length>0&&e("div",{style:{background:"#081020",border:"1px solid #1a3050",borderRadius:8,padding:10,marginTop:8}},e("div",{style:{fontSize:11,fontWeight:700,color:"#64B5F6",marginBottom:4}},"💡 Tips"),day.tips.map((t,i)=>e("div",{key:i,style:{fontSize:11,color:"#6a9ac0",padding:"2px 0 2px 8px",borderLeft:"2px solid #1a3050"}},t))),
+        e("div",{style:{display:"flex",justifyContent:"space-between",marginTop:12}},
+          e("button",{className:"db",onClick:()=>pick(Math.max(0,ad-1)),disabled:ad===0,style:{padding:"5px 12px",borderRadius:6,border:"1px solid #ffffff10",background:"transparent",color:ad===0?"#333":"#888",fontSize:11}},"← Prev"),
+          e("button",{className:"db",onClick:()=>pick(Math.min(days.length-1,ad+1)),disabled:ad===days.length-1,style:{padding:"5px 12px",borderRadius:6,border:"1px solid #ffffff10",background:"transparent",color:ad===days.length-1?"#333":"#888",fontSize:11}},"Next →"))),
+
+      // FOOD
+      tab==="food"&&e(React.Fragment,null,
+        day.restaurants.length===0&&!saf?e("div",{style:{color:"#444",fontSize:12,padding:20,textAlign:"center"}},"No picks yet for this day"):day.restaurants.map((r,i)=>e("div",{key:i,style:{display:"flex",alignItems:"center",gap:6,background:"#ffffff04",borderRadius:8,padding:"8px 10px",marginBottom:5,borderLeft:"3px solid #FF8A65"}},e("span",{style:{fontSize:16}},"🍴"),e("div",{style:{flex:1}},e("div",{style:{fontWeight:700,fontSize:13,color:"#FF8A65"}},r.name),e("div",{style:{fontSize:11,color:"#777"}},r.vibe+(r.price?" · "+r.price:""))),e("a",{href:ms(r.name,cfd(ad)),target:"_blank",rel:"noopener noreferrer",style:{display:"inline-flex",alignItems:"center",gap:3,color:"#81C784",fontSize:10,padding:"3px 6px",borderRadius:4,background:"#81C78410",border:"1px solid #81C78425",fontWeight:600,whiteSpace:"nowrap"}},pin," Maps"),xBtn(()=>remR(ad,i)))),
+        saf?e("div",{style:{background:"#ffffff06",borderRadius:8,padding:10,marginTop:6,display:"flex",flexDirection:"column",gap:6}},
+          e("input",{placeholder:"Restaurant name",value:nf.name,onChange:ev=>sNf({...nf,name:ev.target.value}),style:IS}),
+          e("div",{style:{display:"flex",gap:6}},e("input",{placeholder:"Vibe / description",value:nf.vibe,onChange:ev=>sNf({...nf,vibe:ev.target.value}),style:{...IS,flex:1}}),e("input",{placeholder:"€ range",value:nf.price,onChange:ev=>sNf({...nf,price:ev.target.value}),style:{...IS,width:80}})),
+          e("div",{style:{display:"flex",gap:6}},e("button",{className:"db",onClick:addR,style:{flex:1,padding:7,borderRadius:6,background:"#FF8A6520",border:"1px solid #FF8A6540",color:"#FF8A65",fontSize:12,fontWeight:700}},"Add Restaurant"),e("button",{className:"db",onClick:()=>sSaf(false),style:{padding:"7px 12px",borderRadius:6,background:"transparent",border:"1px solid #ffffff10",color:"#666",fontSize:12}},"Cancel"))
+        ):e("button",{className:"db",onClick:()=>sSaf(true),style:{marginTop:6,padding:"7px 14px",borderRadius:6,background:"#ffffff06",border:"1px dashed #ffffff15",color:"#888",fontSize:11,width:"100%"}},"+ Add restaurant")),
+
+      // BUDGET
+      tab==="budget"&&e(React.Fragment,null,
+        budget.map((s,si)=>{const sub=s.items.reduce((a,i)=>a+(i.cost||0),0);const isF=s.title==="Food & Drinks";return e("div",{key:si,style:{marginBottom:14}},
+          e("div",{style:{display:"flex",alignItems:"center",gap:6,marginBottom:4}},e("div",{style:{fontSize:10,fontWeight:700,color:isF?"#FF8A65":"#666",textTransform:"uppercase",letterSpacing:1}},s.title),isF&&e("span",{style:{fontSize:9,color:"#555",fontStyle:"italic"}},"add actual costs as you go")),
+          s.items.map((it,ii)=>e("div",{key:ii,style:{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"3px 0",fontSize:11,color:"#aaa",borderBottom:"1px solid #ffffff05"}},e("span",{style:{flex:1}},it.item,it.note?e("span",{style:{color:"#555",fontSize:9}}," ("+it.note+")"):""),e("span",{style:{fontWeight:600,color:it.cost?"#ddd":"#444",marginRight:6}},it.cost?"€"+it.cost.toFixed(2):"—"),xBtn(()=>remB(si,ii)))),
+          sab===si?e("div",{style:{display:"flex",gap:6,marginTop:4}},e("input",{placeholder:"Item name",value:nb.item,onChange:ev=>sNb({...nb,item:ev.target.value}),style:{...IS,flex:1},onKeyDown:ev=>ev.key==="Enter"&&addB(si)}),e("input",{placeholder:"€",value:nb.cost,onChange:ev=>sNb({...nb,cost:ev.target.value}),style:{...IS,width:70},onKeyDown:ev=>ev.key==="Enter"&&addB(si)}),e("button",{className:"db",onClick:()=>addB(si),style:{padding:"5px 10px",borderRadius:6,background:"#FFD54F20",border:"1px solid #FFD54F40",color:"#FFD54F",fontSize:11,fontWeight:700,whiteSpace:"nowrap"}},"Add"),e("button",{className:"db",onClick:()=>sSab(null),style:{padding:"5px 8px",borderRadius:6,background:"transparent",border:"1px solid #ffffff10",color:"#666",fontSize:11}},"✕")):e("button",{className:"db",onClick:()=>{sSab(si);sNb({item:"",cost:""})},style:{marginTop:3,padding:"4px 0",background:"transparent",border:"none",color:"#555",fontSize:10}},"+  Add item"),
+          e("div",{style:{display:"flex",justifyContent:"space-between",padding:"4px 0",fontSize:11,fontWeight:700,color:"#FFD54F"}},e("span",null,"Subtotal"),e("span",null,"€"+sub.toFixed(2))))}),
+        e("div",{style:{display:"flex",justifyContent:"space-between",padding:"10px 0",fontSize:16,fontWeight:700,borderTop:"2px solid #FFD54F"}},e("span",null,"Grand Total"),e("span",{style:{color:"#FFD54F"}},"€"+gt.toFixed(2))),
+        e("div",{style:{fontSize:10,color:"#555",marginTop:4}},"Replace food estimates with actual costs during the trip")),
+
+      // PACKING
+      tab==="pack"&&e(React.Fragment,null,
+        [{label:"🧑 Marin",items:pm,si:sPm,ck:cm,sc:sCm,nv:npm,snv:sNpm,col:"#64B5F6"},{label:"👩 Sara",items:ps,si:sPs,ck:cs,sc:sCs,nv:nps,snv:sNps,col:"#CE93D8"}].map(p=>e("div",{key:p.label,style:{marginBottom:16}},
+          e("div",{style:{fontSize:13,fontWeight:700,color:p.col,marginBottom:6,display:"flex",alignItems:"center",gap:6}},p.label,e("span",{style:{fontSize:10,color:"#555",fontWeight:400}},Object.values(p.ck).filter(Boolean).length+"/"+p.items.length+" packed")),
+          e("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:4}},p.items.map((item,i)=>e("div",{key:i,style:{display:"flex",alignItems:"center",gap:4,padding:"4px 6px",background:"#ffffff04",borderRadius:6,fontSize:11,color:"#aaa"}},
+            e("input",{type:"checkbox",checked:!!p.ck[i],onChange:()=>p.sc(c=>({...c,[i]:!c[i]})),style:{accentColor:p.col,width:13,height:13,cursor:"pointer",flexShrink:0}}),
+            e("span",{style:{flex:1,textDecoration:p.ck[i]?"line-through":"none",opacity:p.ck[i]?.4:1,fontSize:10}},item),
+            xBtn(()=>{p.si(arr=>arr.filter((_,idx)=>idx!==i));const nc={};Object.keys(p.ck).forEach(k=>{const ki=parseInt(k);if(ki<i)nc[ki]=p.ck[ki];else if(ki>i)nc[ki-1]=p.ck[ki]});p.sc(nc)})))),
+          e("div",{style:{display:"flex",gap:6,marginTop:6}},
+            e("input",{placeholder:"Add item for "+p.label.split(" ")[1]+"...",value:p.nv,onChange:ev=>p.snv(ev.target.value),onKeyDown:ev=>{if(ev.key==="Enter"&&p.nv.trim()){p.si(a=>[...a,p.nv.trim()]);p.snv("")}},style:{...IS,flex:1}}),
+            e("button",{className:"db",onClick:()=>{if(p.nv.trim()){p.si(a=>[...a,p.nv.trim()]);p.snv("")}},style:{padding:"6px 12px",borderRadius:6,background:p.col+"18",border:"1px solid "+p.col+"40",color:p.col,fontSize:11,fontWeight:700,whiteSpace:"nowrap"}},"+ Add")))))),
+
+    // Footer
+    e("div",{style:{textAlign:"center",padding:12,fontSize:10,color:"#2a2a2a"}},"Made with ❤️ for Marin & Sara · Have an amazing trip! 🇳🇱"));
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+</script>
+</body>
+</html>
